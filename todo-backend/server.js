@@ -1,6 +1,13 @@
+require('dotenv').config();
+
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require("cors");
+
+if (!process.env.MONGODB_URI) {
+    console.error('MONGODB_URI is required. Set it in todo-backend/.env or the environment.');
+    process.exit(1);
+}
 
 const app = express();
 
@@ -9,7 +16,7 @@ app.use(cors());
 app.use(express.json());
 
 // Connect to MongoDB and only start the server once connected
-mongoose.connect('mongodb://localhost:27017/todoapp')
+mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
         console.log('MongoDB connected');
         const port = process.env.PORT || 4000;
