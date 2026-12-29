@@ -68,6 +68,7 @@ export default function Todo() {
     // Fetch todos on mount
     useEffect(() => {
         getItems();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const handleEdit = (item) => {
