@@ -16,7 +16,7 @@ export default function Todo() {
         localStorage.getItem('theme') || 'light'
     );
 
-    const apiurl = (process.env.REACT_APP_API_URL || "http://localhost:4000") + "/";
+    const apiurl = (process.env.REACT_APP_API_URL || "http://localhost:4000").replace(/\/+$/, "") + "/";
 
     // --- Theme Logic ---
 
